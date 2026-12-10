@@ -5,6 +5,8 @@
 ![Cohort](https://img.shields.io/badge/TCGA--BRCA-1%2C231%20Samples-1F4E78?style=flat-square)
 ![Domain](https://img.shields.io/badge/Computational%20Oncology-Topological%20Data%20Analysis-2CA02C?style=flat-square)
 
+**Authors:** **Feyza Mert**, **Yuna David**, **Mélissa Prévost**, **Charlotte Delroche** — *M2 Bioinformatics, Nantes Université*
+
 **Geometric and topological dissection of the 50-gene PAM50 transcriptomic space across 1,231 TCGA breast cancer samples, combining 3D PCA convex hulls, 50D geodesic manifold distances, UpSet intersection profiling, Gene Ontology (`GO:BP`) pathway alignment, and topological label inference.**
 
 ---
@@ -25,7 +27,7 @@ Discrete molecular classifications (`Luminal_A`, `Luminal_B`, `Basal_like`, `HER
 
 ### 1. Topological Intersection Architecture (Reference Cohort, $n = 521$)
 
-Across 18 observed envelope combinations (`A`–`R`), **7 major categories ($n \ge 19$)** capture **87.1% ($454/521$)** of the reference cohort:
+Across 18 observed envelope combinations (`A`–`R`), **7 major categories ($n \ge 19$)** capture **87.1% (454/521)** of the reference cohort:
 
 | Code | Topological Category | Structure | $n$ | Share (%) | Color |
 | :---: | :--- | :--- | :---: | :---: | :---: |
@@ -38,7 +40,7 @@ Across 18 observed envelope combinations (`A`–`R`), **7 major categories ($n \
 | **G** | `HER2_enriched` (pure) | Core (1 hull) | 19 | 3.65% | `#FF7F0E` |
 | **H–R** | Minor intersections ($n < 19$) | Excluded (low power) | 67 | 12.86% | `#666666` |
 
-* **Major Finding:** The hybrid intersection **`C` (`Luminal_A ∩ Luminal_B`, $n = 71$)** exceeds the pure **`D` (`Luminal_B`, $n = 68$)** core, supporting a continuous proliferative gradient between luminal subtypes rather than discrete clusters.
+> **Major Finding:** The hybrid intersection **`C` (`Luminal_A ∩ Luminal_B`, $n = 71$)** exceeds the pure **`D` (`Luminal_B`, $n = 68$)** core, supporting a continuous proliferative gradient between luminal subtypes rather than discrete clusters.
 
 <p align="center">
   <img src="results/figures/fig3_upset_topology_521.png" alt="UpSet Topology 521 Reference Cohort" width="90%">
@@ -49,9 +51,10 @@ Across 18 observed envelope combinations (`A`–`R`), **7 major categories ($n \
 ### 2. Pathway Activity Across the A → G Topological Gradient
 
 Aligning mean Z-scores of core PAM50 biological pathways directly underneath the UpSet categories demonstrates coherent transcriptional transitions:
-* **Pure `Luminal_A` (`A`):** High hormone receptor activity (`+0.51`) and strong cell-cycle repression (`-0.86`).
-* **Hybrid `LumA ∩ LumB` (`C`):** Preserves luminal hormone signaling (`+0.55`) while exiting proliferative quiescence (`-0.04` vs `-0.86` in `A` and `+0.55` in `D`).
-* **Hybrid `LumB ∩ HER2` (`F`) → Pure `HER2` (`G`):** Progressive activation of `ERBB2/HER2` signaling (`+0.70` to `+1.42`).
+
+- **Pure `Luminal_A` (`A`):** High hormone receptor activity (`+0.51`) and strong cell-cycle repression (`-0.86`).
+- **Hybrid `LumA ∩ LumB` (`C`):** Preserves luminal hormone signaling (`+0.55`) while exiting proliferative quiescence (`-0.04` vs `-0.86` in `A` and `+0.55` in `D`).
+- **Hybrid `LumB ∩ HER2` (`F`) → Pure `HER2` (`G`):** Progressive activation of `ERBB2/HER2` signaling (`+0.70` to `+1.42`).
 
 <p align="center">
   <img src="results/figures/fig4_go_zscore_heatmap_A_to_G.png" alt="Pathway Z-score Heatmap A to G" width="90%">
@@ -61,9 +64,10 @@ Aligning mean Z-scores of core PAM50 biological pathways directly underneath the
 
 ### 3. Topological Inference & Biomarker Validation on Unlabeled Samples ($n = 710$)
 
-Combining 3D convex hull membership with 50D geodesic nearest-neighbor inference reclassifies the 710 unlabeled TCGA samples (`59.4%` `Luminal_A`, `15.8%` `Basal_like`). Independent canonical marker expression validates the biological consistency of predicted labels:
-* **Predicted `Luminal_A` ($n = 422$):** Positive `ESR1` (`+0.35`) and `PGR` (`+0.44`), strongly repressed `MKI67` (`-0.68`).
-* **Predicted `Basal_like` ($n = 112$):** Repressed hormone receptors (`ESR1 = -1.65`, `PGR = -1.39`), elevated proliferation (`MKI67 = +0.65`) and basal cytokeratin (`KRT5 = +0.70`).
+Combining 3D convex hull membership with 50D geodesic nearest-neighbor inference reclassifies the 710 unlabeled TCGA samples (**59.4%** `Luminal_A`, **15.8%** `Basal_like`). Independent canonical marker expression validates the biological consistency of predicted labels:
+
+- **Predicted `Luminal_A` ($n = 422$):** Positive `ESR1` (`+0.35`) and `PGR` (`+0.44`), strongly repressed `MKI67` (`-0.68`).
+- **Predicted `Basal_like` ($n = 112$):** Repressed hormone receptors (`ESR1 = -1.65`, `PGR = -1.39`), elevated proliferation (`MKI67 = +0.65`) and basal cytokeratin (`KRT5 = +0.70`).
 
 <p align="center">
   <img src="results/figures/fig6c_unlabeled_710_biomarkers.png" alt="Biomarker Validation 710 Unlabeled" width="85%">
@@ -91,3 +95,32 @@ pam50-topological-datascape/
     ├── figures/                         # Final figures (PCA, convex hulls, UpSet, GO, 710 validation)
     ├── network/                         # Gephi Lite GEXF graph, node/edge tables & network render
     └── tables/                          # Final nomenclature, enrichment & prediction CSVs
+```
+
+---
+
+## Reproducibility
+
+```bash
+git clone https://github.com/feyza-mert/pam50-topological-datascape.git
+cd pam50-topological-datascape
+
+# Install R dependencies
+Rscript -e 'install.packages(readLines("environment/requirements_R.txt"), repos="https://cloud.r-project.org")'
+
+# Run UpSet topology and aligned GO pathway heatmaps
+Rscript src/03a_upset_nomenclature.R
+Rscript src/03b_upset_annotations.R
+Rscript src/04a_go_heatmaps_aligned_upset.R
+```
+
+---
+
+## Team & Contributions
+
+Collaborative Master 2 Bioinformatics research project (Nantes Université):
+
+- **Yuna David** — Data preprocessing, 3D PCA manifold projection, 50D geodesic distance computation (`src/00_*`, `src/01_*`), and cross-module technical support.
+- **Mélissa Prévost** — 3D convex hull modeling, subtype overlap matrices (`src/02_*`), and final visual assembly.
+- **Charlotte Delroche** — Gephi Lite topological network construction (`results/network/`), core-vs-boundary differential gene analysis, and Gene Ontology (g:Profiler) enrichment profiling (`src/04b_*`).
+- **Feyza Mert** — Topological UpSet architecture (`A`–`R`), statistical cutoff harmonization ($n \ge 19$), 1-to-1 UpSet-aligned GO pathway heatmaps (`src/03a_*`, `src/03b_*`, `src/04a_*`), and geodesic/hull label inference with biomarker validation on the 710 unlabeled cohort (`src/05_*`).

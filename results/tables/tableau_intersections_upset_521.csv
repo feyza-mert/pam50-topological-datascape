@@ -1,0 +1,19 @@
+"Combinaison","Type","Nb_Patientes","Pourcentage"
+"Luminal_A","Bien_defini (1 enveloppe)",170,32.63
+"Basal_like","Bien_defini (1 enveloppe)",77,14.78
+"Luminal_A + Luminal_B","Fusionne (Multi-enveloppes)",71,13.63
+"Luminal_B","Bien_defini (1 enveloppe)",68,13.05
+"Luminal_A + Basal_like","Fusionne (Multi-enveloppes)",26,4.99
+"Luminal_B + HER2_enriched","Fusionne (Multi-enveloppes)",23,4.41
+"HER2_enriched","Bien_defini (1 enveloppe)",19,3.65
+"Luminal_A + Luminal_B + Basal_like","Fusionne (Multi-enveloppes)",17,3.26
+"Luminal_A + Luminal_B + Basal_like + HER2_enriched","Fusionne (Multi-enveloppes)",16,3.07
+"Luminal_A + Basal_like + HER2_enriched","Fusionne (Multi-enveloppes)",11,2.11
+"Luminal_B + Basal_like + HER2_enriched","Fusionne (Multi-enveloppes)",6,1.15
+"Basal_like + HER2_enriched","Fusionne (Multi-enveloppes)",4,0.77
+"Luminal_A + normal_like","Fusionne (Multi-enveloppes)",4,0.77
+"Luminal_A + Basal_like + normal_like","Fusionne (Multi-enveloppes)",3,0.58
+"Luminal_B + Basal_like","Fusionne (Multi-enveloppes)",2,0.38
+"Luminal_A + Luminal_B + HER2_enriched","Fusionne (Multi-enveloppes)",2,0.38
+"normal_like","Bien_defini (1 enveloppe)",1,0.19
+"Basal_like + normal_like","Fusionne (Multi-enveloppes)",1,0.19

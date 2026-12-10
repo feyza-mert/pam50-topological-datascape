@@ -5,7 +5,7 @@
 ![Cohort](https://img.shields.io/badge/TCGA--BRCA-1%2C231%20Samples-1F4E78?style=flat-square)
 ![Domain](https://img.shields.io/badge/Computational%20Oncology-Topological%20Data%20Analysis-2CA02C?style=flat-square)
 
-**Authors:** **Feyza Mert**, **Yuna David**, **Mélissa Prévost**, **Charlotte Delroche** — *M2 Bioinformatics, Nantes Université*
+**Authors:** **Feyza Mert**, **Yuna David**, **Mélissa Prévost**, **Charlotte Delaroche** — *M2 Bioinformatics, Nantes Université*
 
 **Geometric and topological dissection of the 50-gene PAM50 transcriptomic space across 1,231 TCGA breast cancer samples, combining 3D PCA convex hulls, 50D geodesic manifold distances, UpSet intersection profiling, Gene Ontology (`GO:BP`) pathway alignment, and topological label inference.**
 
@@ -122,5 +122,5 @@ Collaborative Master 2 Bioinformatics research project (Nantes Université):
 
 - **Yuna David** — Data preprocessing, 3D PCA manifold projection, 50D geodesic distance computation (`src/00_*`, `src/01_*`), and cross-module technical support.
 - **Mélissa Prévost** — 3D convex hull modeling, subtype overlap matrices (`src/02_*`), and final visual assembly.
-- **Charlotte Delroche** — Gephi Lite topological network construction (`results/network/`), core-vs-boundary differential gene analysis, and Gene Ontology (g:Profiler) enrichment profiling (`src/04b_*`).
+- **Charlotte Delaroche** — Gephi Lite topological network construction (`results/network/`), core-vs-boundary differential gene analysis, and Gene Ontology (g:Profiler) enrichment profiling (`src/04b_*`).
 - **Feyza Mert** — Topological UpSet architecture (`A`–`R`), statistical cutoff harmonization ($n \ge 19$), 1-to-1 UpSet-aligned GO pathway heatmaps (`src/03a_*`, `src/03b_*`, `src/04a_*`), and geodesic/hull label inference with biomarker validation on the 710 unlabeled cohort (`src/05_*`).
